@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "emprenum": {
+      "command": "npx",
+      "args": ["-y", "@emprenum/mcp"],
+      "env": { "EMPRENUM_API_KEY": "emp_dev_..." }
+    }
+  }
+}
