@@ -1,0 +1,15 @@
+{
+  "name": "emprenum",
+  "owner": { "name": "Emprenum", "url": "https://emprenum.com" },
+  "metadata": {
+    "description": "Plugins oficiales de Emprenum para agentes de IA."
+  },
+  "plugins": [
+    {
+      "name": "emprenum",
+      "source": "./",
+      "description": "Servidor MCP de Emprenum + skill de operación del negocio. Necesita EMPRENUM_API_KEY en el entorno.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    { "type": "promptString", "id": "emprenum-key", "description": "Clave de API de Emprenum", "password": true }
+  ],
+  "servers": {
+    "emprenum": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@emprenum/mcp"],
+      "env": { "EMPRENUM_API_KEY": "${input:emprenum-key}" }
+    }
+  }
+}
