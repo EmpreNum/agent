@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.EmpreNum/emprenum",
+  "title": "Emprenum",
+  "description": "Operá tu negocio en Emprenum: catálogo, precios, stock, ventas, cobros, gastos, agenda de pagos, cuentas y resultados.",
+  "repository": {
+    "url": "https://github.com/EmpreNum/agent",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "websiteUrl": "https://emprenum.com",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@emprenum/mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "EMPRENUM_API_KEY",
+          "description": "Clave de API de Emprenum (se crea en Agentes IA). Define el negocio y los permisos.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "EMPRENUM_TOOLSETS",
+          "description": "Opcional: solo estos módulos (negocio, catalogo, ventas, gastos, cuentas, estadisticas), separados por coma.",
+          "isRequired": false
+        },
+        {
+          "name": "EMPRENUM_READ_ONLY",
+          "description": "Opcional: \"true\" para solo lectura.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

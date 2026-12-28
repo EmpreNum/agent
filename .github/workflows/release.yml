@@ -1,0 +1,57 @@
+# Release: tag vX.Y.Z (igual a la versión de packages/mcp/package.json, plugin.json y server.json).
+# 1) publica @emprenum/mcp en npm con provenance;
+# 2) publica server.json en el MCP Registry oficial (login por OIDC de GitHub), solo si la variable
+#    de repo PUBLISH_MCP_REGISTRY = true (se habilita cuando exista el servidor de producción).
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # provenance de npm y login OIDC del MCP Registry
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: packages/mcp/package-lock.json
+      - name: El tag coincide con la versión
+        run: test "${GITHUB_REF_NAME#v}" = "$(jq -r .version package.json)"
+      - run: npm ci
+      - run: npm test
+      - name: Publicar en npm (si la versión no existe)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          v=$(jq -r .version package.json)
+          if npm view "@emprenum/mcp@$v" version >/dev/null 2>&1; then
+            echo "@emprenum/mcp@$v ya está publicado: no se republica."
+          else
+            npm publish --provenance --access public
+          fi
+
+  mcp-registry:
+    needs: npm
+    if: vars.PUBLISH_MCP_REGISTRY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.34/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Publicar server.json
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

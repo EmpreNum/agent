@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "emprenum": {
+      "command": "npx",
+      "args": ["-y", "@emprenum/mcp"],
+      "env": {
+        "EMPRENUM_API_KEY": "${EMPRENUM_API_KEY}",
+        "EMPRENUM_URL": "${EMPRENUM_URL:-}",
+        "EMPRENUM_TOOLSETS": "${EMPRENUM_TOOLSETS:-}",
+        "EMPRENUM_SCOPES": "${EMPRENUM_SCOPES:-}",
+        "EMPRENUM_READ_ONLY": "${EMPRENUM_READ_ONLY:-}"
+      }
+    }
+  }
+}

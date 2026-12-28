@@ -1,0 +1,10 @@
+{
+  "name": "emprenum",
+  "version": "0.1.0",
+  "description": "Opera tu negocio en Emprenum desde Claude Code: servidor MCP (catálogo, ventas, gastos, cuentas, estadísticas) + skill con las reglas de negocio.",
+  "author": { "name": "Emprenum", "url": "https://emprenum.com" },
+  "homepage": "https://github.com/EmpreNum/agent",
+  "repository": "https://github.com/EmpreNum/agent",
+  "license": "MIT",
+  "keywords": ["emprenum", "mcp", "negocio", "ventas", "gastos", "precios"]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@emprenum/mcp",
+  "version": "0.1.0",
+  "description": "Conecta tu agente de IA (Claude, Codex, Cursor…) con tu negocio en Emprenum por MCP. Puente stdio → servidor MCP de Emprenum con tu clave de API.",
+  "keywords": ["mcp", "model-context-protocol", "emprenum", "claude", "codex", "cursor", "agent"],
+  "homepage": "https://github.com/EmpreNum/agent#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/EmpreNum/agent.git", "directory": "packages/mcp" },
+  "bugs": "https://github.com/EmpreNum/agent/issues",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "emprenum-mcp": "dist/index.js" },
+  "main": "dist/index.js",
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=20" },
+  "mcpName": "io.github.EmpreNum/emprenum",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": { "access": "public", "provenance": true }
+}

@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/mcp/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Smoke del binario
+        run: |
+          node dist/index.js --version
+          node dist/index.js --help | grep -q EMPRENUM_API_KEY
+          # Sin clave tiene que salir con código 2 y un mensaje claro.
+          set +e; node dist/index.js; code=$?; set -e
+          test "$code" = 2
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versiones alineadas (npm, plugin, server.json)
+        run: |
+          set -euo pipefail
+          npm_v=$(jq -r .version packages/mcp/package.json)
+          plugin_v=$(jq -r .version .claude-plugin/plugin.json)
+          server_v=$(jq -r .version server.json)
+          pkg_v=$(jq -r '.packages[0].version' server.json)
+          echo "npm=$npm_v plugin=$plugin_v server=$server_v pkg=$pkg_v"
+          test "$npm_v" = "$plugin_v" && test "$npm_v" = "$server_v" && test "$npm_v" = "$pkg_v"
+          test "$(jq -r .mcpName packages/mcp/package.json)" = "$(jq -r .name server.json)"
+      - name: JSON válidos
+        run: for f in .claude-plugin/*.json .mcp.json server.json examples/*.json; do jq empty "$f"; done
+      - name: Frontmatter del skill
+        run: |
+          head -5 skills/emprenum/SKILL.md | grep -q '^name: emprenum$'
+          head -5 skills/emprenum/SKILL.md | grep -q '^description: '
